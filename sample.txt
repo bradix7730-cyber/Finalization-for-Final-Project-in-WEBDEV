@@ -1,0 +1,83 @@
+BudgetTracker/
+│
+├── home.html
+├── dashboard.html
+├── login.html
+├── register.html
+├── logout.php
+│
+└── images/
+    └── budget-dashboard-sample.png
+
+    create a home.html code about budgetwise tracking
+
+========================
+Github.com
+bradix7730-cyber
+Robertboy141989
+
+
+================================================
+
+/* Dashboard Sample Image */
+.sample-preview {
+    padding: 50px 5%;
+    background: #eaf3ee;
+    text-align: center;
+}
+
+.sample-preview h2 {
+    color: #164e42;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.sample-preview p {
+    color: #555;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.sample-preview img {
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    display: block;
+    margin: auto;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 600px) {
+    .sample-preview {
+        padding: 30px 15px;
+    }
+
+    .sample-preview h2 {
+        font-size: 24px;
+    }
+}
+
+====================================================
+
+//html
+
+
+<!-- Dashboard Sample Preview -->
+<section class="sample-preview">
+
+    <h2>Explore Your Budget Dashboard</h2>
+
+    <p>
+        Manage your expenses, monitor your spending,
+        analyze your finances, and track your savings
+        in one convenient dashboard.
+    </p>
+
+    <img
+        src="images/budget-dashboard-sample.png"
+        alt="Budget Tracker Mobile Dashboard Sample"
+    >
+
+</section>
+

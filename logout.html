@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logout | Budget Wise PH</title>
+
+<style>
+:root {
+  --bg:#f5f8f6;
+  --white:#ffffff;
+  --dark:#0b4f3a;
+  --nav:#094633;
+  --green:#147f54;
+  --mint:#e6efe9;
+  --text:#16241e;
+  --muted:#718078;
+  --border:#e5ece8;
+  --shadow:0 8px 30px rgba(11,79,58,.10);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+body {
+  min-height:100vh;
+  background:var(--bg);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  color:var(--text);
+}
+
+.logout-container {
+  width:100%;
+  max-width:440px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:40px 32px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+
+.logo {
+  width:65px;
+  height:65px;
+  background:var(--green);
+  border-radius:17px;
+  display:grid;
+  place-items:center;
+  font-size:32px;
+  margin:0 auto 18px;
+}
+
+h2 {
+  color:var(--dark);
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:28px;
+}
+
+.logout-icon {
+  width:90px;
+  height:90px;
+  background:var(--mint);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:42px;
+  margin:25px auto;
+}
+
+.question {
+  color:var(--dark);
+  font-size:16px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+.description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:25px;
+}
+
+.btn {
+  display:block;
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+  margin-top:12px;
+}
+
+.btn-logout {
+  background:var(--dark);
+  color:white;
+}
+
+.btn-logout:hover {
+  background:var(--green);
+}
+
+.btn-cancel {
+  background:var(--mint);
+  color:var(--dark);
+}
+
+.btn-cancel:hover {
+  background:#d6e7dc;
+}
+
+.footer {
+  margin-top:28px;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.success {
+  display:none;
+}
+
+.success.show {
+  display:block;
+}
+
+.confirmation.hide {
+  display:none;
+}
+
+.success-icon {
+  width:85px;
+  height:85px;
+  background:var(--mint);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:40px;
+  margin:25px auto;
+}
+
+@media(max-width:480px) {
+  .logout-container {
+    padding:32px 22px;
+  }
+
+  h2 {
+    font-size:21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="logout-container">
+
+  <div class="logo">💰</div>
+
+  <h2>Budget Wise PH</h2>
+
+  <p class="subtitle">
+    Personal Finance Manager
+  </p>
+
+  <!-- LOGOUT CONFIRMATION -->
+
+  <div class="confirmation" id="confirmation">
+
+    <div class="logout-icon">👋</div>
+
+    <div class="question">
+      Are you sure you want to log out?
+    </div>
+
+    <p class="description">
+      You are about to end your current session.
+      Your saved transactions, budgets, and savings
+      will remain محفوظ in your browser.
+    </p>
+
+    <button class="btn btn-logout" onclick="logout()">
+      Yes, Log Out
+    </button>
+
+    <button class="btn btn-cancel" onclick="goBack()">
+      Cancel
+    </button>
+
+  </div>
+
+  <!-- SUCCESS MESSAGE -->
+
+  <div class="success" id="success">
+
+    <div class="success-icon">✓</div>
+
+    <h2>Successfully Logged Out!</h2>
+
+    <p class="description" style="margin-top:15px">
+      Thank you for using Budget Wise PH.
+      Your financial data remains saved.
+      We hope to see you again!
+    </p>
+
+    <button class="btn btn-logout" onclick="goLogin()">
+      Back to Login
+    </button>
+
+  </div>
+
+  <div class="footer">
+    <strong>Smart Budget PH</strong><br>
+    Manage your money wisely.<br>
+    Philippines 🇵🇭
+  </div>
+
+</div>
+
+<script>
+
+/* LOGOUT FUNCTION */
+
+function logout() {
+
+  // Clear authentication session only.
+  // Do not delete budget or transaction data.
+
+  sessionStorage.clear();
+
+  // If your login system uses a localStorage
+  // authentication key, remove it here.
+  localStorage.removeItem("isLoggedIn");
+  localStorage.removeItem("userSession");
+
+  document.getElementById("confirmation")
+    .classList.add("hide");
+
+  document.getElementById("success")
+    .classList.add("show");
+
+}
+
+/* CANCEL LOGOUT */
+
+function goBack() {
+  window.location.href = "dashboard.html";
+}
+
+/* RETURN TO LOGIN */
+
+function goLogin() {
+  window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

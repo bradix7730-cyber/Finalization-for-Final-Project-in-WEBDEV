@@ -1,0 +1,11 @@
+In your existing login.html, keep the full design and change/check this link:
+
+FROM:
+<a href="forgotpassword.html">
+
+TO:
+<a href="forgortpassword.html">
+
+Your uploaded file is named "forgortpassword.html" (with the extra "r"),
+so the href must match that exact filename. The form action remains:
+<form action="login.php" method="POST">

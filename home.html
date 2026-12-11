@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Wise - Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f6;
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: #164e42;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #a7f3d0;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #164e42, #10b981);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 650px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 13px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #164e42;
+        }
+
+        .btn-secondary {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            opacity: 0.9;
+        }
+
+        /* Budget Overview */
+        .budget-overview {
+            padding: 50px 8%;
+            background: #e6f4ef;
+            text-align: center;
+        }
+
+        .budget-overview h2 {
+            color: #164e42;
+            margin-bottom: 30px;
+            font-size: 30px;
+        }
+
+        .budget-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .budget-card {
+            background: white;
+            padding: 25px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .budget-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .budget-card h3 {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .budget-card h2 {
+            color: #059669;
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .expense h2 {
+            color: #e05252;
+        }
+
+        .savings h2 {
+            color: #2563eb;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 30px;
+            margin-bottom: 35px;
+            color: #164e42;
+        }
+
+        .feature-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            width: 280px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: #059669;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            line-height: 1.5;
+        }
+
+        /* Call to Action */
+        .cta {
+            background: #164e42;
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .cta h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: #103b32;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .budget-card {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .feature-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <h2>💰 Budget Wise</h2>
+
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <h1>Take Control of Your Money!</h1>
+
+        <p>
+            Welcome to Budget Tracker, your personal financial
+            management platform. Track your income, monitor expenses,
+            manage your monthly budget, and achieve your savings goals.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="register.html" class="btn btn-primary">
+                Get Started
+            </a>
+
+            <a href="login.html" class="btn btn-secondary">
+                Login Now
+            </a>
+    
+
+        </div>
+
+    </section>
+
+    <!-- Budget Overview -->
+    <section class="budget-overview">
+
+        <h2>Monthly Budget Overview</h2>
+
+        <div class="budget-container">
+
+            <div class="budget-card">
+                <h3>💵 Total Income</h3>
+                <h2>₱25,000</h2>
+            </div>
+
+            <div class="budget-card expense">
+                <h3>💸 Total Expenses</h3>
+                <h2>₱10,000</h2>
+            </div>
+
+            <div class="budget-card savings">
+                <h3>🏦 Remaining Balance</h3>
+                <h2>₱15,000</h2>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+
+        <h2>Our Features</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <h3>💰 Income Tracking</h3>
+                <p>
+                    Record your salary, allowances, and other sources
+                    of income to understand your total earnings.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>💳 Expense Tracking</h3>
+                <p>
+                    Monitor your daily expenses and organize spending
+                    by categories such as food, bills, and shopping.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📊 Budget Management</h3>
+                <p>
+                    Set monthly spending limits and monitor your
+                    remaining budget to avoid overspending.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🎯 Savings Goals</h3>
+                <p>
+                    Create savings goals, track your progress,
+                    and build better financial habits.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📈 Financial Reports</h3>
+                <p>
+                    Review your income and expenses to understand
+                    your spending habits and financial progress.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🔐 Secure Account</h3>
+                <p>
+                    Register and log in to manage your personal
+                    budget and financial records.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+
+        <h2>Start Managing Your Money Today!</h2>
+
+        <p>
+            Build better financial habits and take control of
+            your spending with Budget Tracker.
+        </p>
+
+        <a href="register.html" class="btn btn-primary">
+            Create Your Account
+        </a>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Budget Tracker. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
